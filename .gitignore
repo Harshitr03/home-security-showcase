@@ -1,0 +1,14 @@
+.DS_Store
+.env*
+*.pem
+*.key
+*.keras
+*.h5
+*.weights
+*.mp4
+*.h264
+known_faces/
+datasets/
+videos/
+__pycache__/
+.ipynb_checkpoints/

@@ -8,7 +8,7 @@ Built by Harshit Rawat as a personal engineering project. This is a public, sani
 
 - **Live surveillance:** streams JPEG camera frames from a Raspberry Pi to a Next.js dashboard.
 - **Recording and playback:** starts and stops recording, organises recordings by date and supports chunked HTTP video playback.
-- **Motion alerts:** a PIR sensor triggers an asynchronous email notification.
+- **Motion alerts:** a separate PIR sensor module triggers an asynchronous email notification when run.
 - **Device monitoring:** exposes CPU, memory, disk and temperature statistics.
 - **Computer vision research:** separate training and inference notebooks prototype a multiclass CNN for suspicious activity recognition and OpenCV-based face recognition.
 
@@ -28,7 +28,7 @@ flowchart LR
     CV --> FACE["Haar cascades + LBPH recognition"]
 ```
 
-The solid paths describe the web/hardware prototype. The dotted path describes the separately developed computer vision experiments; the notebooks are not wired into the public FastAPI service.
+The solid paths describe the web/hardware modules, including the separate motion-alert module. The dotted path describes the separately developed computer vision experiments; the notebooks are not wired into the public FastAPI service.
 
 ## AI / ML approach
 
@@ -61,7 +61,7 @@ The CNN is a frame-level classifier, not a validated production intrusion detect
 
 The backend requires compatible Raspberry Pi hardware, Raspberry Pi OS and the Picamera2, gpiozero, FastAPI, Uvicorn and psutil libraries. The frontend dependencies are listed in its package manifest.
 
-For local development, set `VIDEO_DIR` to a directory for recordings (defaults to `~/videos`), and optionally configure `smtp_user` and `smtp_pass` as environment variables for motion alerts. Install the frontend dependencies with `npm ci` inside `MPMC_/home-sec`, then run `python3 start.py` from the repository root. The API defaults to loopback port 5000; the Next.js development server proxies its `/py/` requests.
+For local development, set `VIDEO_DIR` to a directory for recordings (defaults to `~/videos`), and optionally configure `smtp_user` and `smtp_pass` as environment variables for the separate motion-alert module. To run that module, start it as part of a long-running Pi service. Install the frontend dependencies with `npm ci` inside `MPMC_/home-sec`, then run `python3 start.py` from the repository root. The API defaults to loopback port 5000; the Next.js development server proxies its `/py/` requests.
 
 For the notebooks, provide your own appropriately licensed dataset, consenting reference images and trained model. No trained weights or private datasets are distributed here.
 

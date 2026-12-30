@@ -1,0 +1,16 @@
+/.weights
+/.dat
+/venv
+/__pycache__
+/known_faces
+coco.names
+yolov4.weights
+yolov4.cfg
+.env*
+*.pem
+*.key
+*.keras
+*.h5
+*.mp4
+*.jpg
+*.png
